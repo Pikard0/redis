@@ -1,0 +1,39 @@
+docker run --name photo-service-redis -p 6379:6379 -d redis
+docker exec -it photo-service-redis redis-cli
+
+
+set students:artem "{name: artem, university: CHNU, group: IPZ-243, id: 10}"
+set students:name "artem"
+get students:name
+
+strlen students:artem
+getrange students:artem 10 40
+append students:artem " extra !data!"
+get students:artem
+
+hset students:hash_artem name "artem" university "chnu" group "ipz-243" id 10
+hset students:hash_artem age 20
+hgetall students:hash_artem
+hget students:hash_artem id
+hdel students:hash_artem university
+
+lpush user:artem action:login action:view_page action:add_to_cart action:search action:logout
+lrange user:artem 0 -1
+ltrim user:artem 0 2
+
+sadd subject:1 Math Physics Programming English History
+sadd subject:2 Math Programming Databases Logic PE
+sismember subject:1 Math
+sismember subject:2 Math
+sinterstore subject:common subject:1 subject:2
+
+zadd semester1:grades 85 Math 60 Physics 92 Programming 75 English 65 History
+zcount semester1:grades 71 100
+zrevrank semester1:grades Programming
+
+set key:temp "temporary"
+expire key:temp 60
+set key:birthday "2025"
+expireat key:birthday 1747267200
+ttl key:temp
+ttl key:birthday
